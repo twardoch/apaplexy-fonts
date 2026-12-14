@@ -5,15 +5,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-'use strict';
+"use strict";
 
-describe('Plex test page', () => {
-  it('should load the basic test page', () => {
-    cy.visit('/index.html', { timeout: 10000 });
+describe("Plex test page", () => {
+	it("should load the basic test page", () => {
+		cy.visit("/index.html", { timeout: 10000 });
 
-    cy.wait(5000);
+		cy.wait(5000);
 
-    // Take a snapshot for visual diffing
-    cy.percySnapshot('test | basic');
-  });
+		// Take a snapshot for visual diffing
+		cy.percySnapshot("test | basic");
+	});
 });

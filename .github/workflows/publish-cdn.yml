@@ -1,13 +1,10 @@
 name: Publish CDN artifacts (versioned) to S3
 run-name: Publish CDN artifacts - versioned by @${{ github.actor }}
-
 on:
   workflow_dispatch:
-
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   publish-cdn:
     if: |

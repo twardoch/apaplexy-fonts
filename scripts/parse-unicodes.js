@@ -7,9 +7,9 @@
  *  example: yarn unicodes -p /packages/plex-sans-condensed/fonts/split/woff/IBMPlexSansCondensed-Bold.css -f condensed.js
  */
 
-const fs = require('fs-extra');
-const path = require('path');
-const argv = require('minimist')(process.argv.slice(2));
+const fs = require("fs-extra");
+const path = require("path");
+const argv = require("minimist")(process.argv.slice(2));
 
 const subsetRegex = /\/\* Subset: (.+) \*\//;
 const unicodeRangeRegex = /unicode-range: (.*?)\n/;
@@ -19,48 +19,48 @@ const outputDir = path.resolve(__dirname, `./data/unicodes`);
 const { i, p, f } = argv;
 let collection = `module.exports = [`;
 
-if (p && f && f.includes('.js')) {
-  const cssPath = path.resolve(__dirname, `../${p}`);
-  const currentFile = f.substring(0, f.indexOf(".js"));
-  const cssContent = fs.readFileSync(cssPath).toString();
-  const definitionMatches = cssContent.match(/\/*((.|\n)*?)\}\n/gm);
+if (p && f && f.includes(".js")) {
+	const cssPath = path.resolve(__dirname, `../${p}`);
+	const currentFile = f.substring(0, f.indexOf(".js"));
+	const cssContent = fs.readFileSync(cssPath).toString();
+	const definitionMatches = cssContent.match(/\/*((.|\n)*?)\}\n/gm);
 
-  definitionMatches.forEach(definition => {
-    const subsetMatches = definition.match(subsetRegex);
-    const unicodeRangeMatches = definition.match(unicodeRangeRegex);
+	definitionMatches.forEach((definition) => {
+		const subsetMatches = definition.match(subsetRegex);
+		const unicodeRangeMatches = definition.match(unicodeRangeRegex);
 
-    if (
-      subsetMatches &&
-      subsetMatches[1] &&
-      unicodeRangeMatches &&
-      unicodeRangeMatches[1]
-    ) {
-      if (i === undefined) {
-        collection += `{
+		if (
+			subsetMatches &&
+			subsetMatches[1] &&
+			unicodeRangeMatches &&
+			unicodeRangeMatches[1]
+		) {
+			if (i === undefined) {
+				collection += `{
           type: '${currentFile}*${subsetMatches[1]}',
           characters: [${unicodeRangeMatches[1]
-            .split(',')
-            .map(item => `'${item.trim()}'`)}]
+						.split(",")
+						.map((item) => `'${item.trim()}'`)}]
         },\n`;
-      } else {
-        collection += `{
+			} else {
+				collection += `{
           type: '${i.toUpperCase()}-${subsetMatches[1]}',
           characters: [${unicodeRangeMatches[1]
-            .split(',')
-            .map(item => `'${item.trim()}'`)}]
+						.split(",")
+						.map((item) => `'${item.trim()}'`)}]
         },\n`;
-      }
-    }
-  });
+			}
+		}
+	});
 
-  collection += `]`;
+	collection += `]`;
 
-  fs.outputFileSync(`${outputDir}/${f}`, collection, 'utf8');
+	fs.outputFileSync(`${outputDir}/${f}`, collection, "utf8");
 
-  console.log(`File written to: ${outputDir}/${f}`);
+	console.log(`File written to: ${outputDir}/${f}`);
 } else {
-  console.log(
-    'Missing one of the arguments [-i XY -p /path/to/file.css -f filename.js]'
-  );
-  process.exit(1);
+	console.log(
+		"Missing one of the arguments [-i XY -p /path/to/file.css -f filename.js]",
+	);
+	process.exit(1);
 }

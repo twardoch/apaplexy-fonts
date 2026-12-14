@@ -7,10 +7,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-'use strict';
+"use strict";
 
-require('./gulp-tasks/build');
+require("./gulp-tasks/build");
 
-process.once('SIGINT', () => {
-  process.exit(0);
+process.once("SIGINT", () => {
+	process.exit(0);
 });

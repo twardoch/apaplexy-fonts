@@ -1,13 +1,10 @@
 name: Publish test CDN artifacts (versioned) to S3
 run-name: Publish test CDN artifacts - versioned by @${{ github.actor }}
-
 on:
   workflow_dispatch:
-
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   publish-cdn:
     if: |
@@ -36,6 +33,4 @@ jobs:
           SOURCE_DIR: 'cdn'
           DEST_DIR_A: '/common/carbon/plex-test'
           DEST_DIR_B: '/common/carbon-for-ibm-dotcom/plex-test'
-        run: |
-          aws s3 cp ${{ env.SOURCE_DIR }} s3://${{ env.AWS_S3_NAME }}${{ env.DEST_DIR_A }} --endpoint-url ${{ env.AWS_S3_ENDPOINT }} --recursive --acl public-read --follow-symlinks &&  aws s3 cp ${{ env.SOURCE_DIR }} s3://${{ env.AWS_S3_NAME }}${{ env.DEST_DIR_B }} --endpoint-url ${{ env.AWS_S3_ENDPOINT }} --recursive --acl public-read --follow-symlinks
-            
+        run: "aws s3 cp ${{ env.SOURCE_DIR }} s3://${{ env.AWS_S3_NAME }}${{ env.DEST_DIR_A }} --endpoint-url ${{ env.AWS_S3_ENDPOINT }} --recursive --acl public-read --follow-symlinks &&  aws s3 cp ${{ env.SOURCE_DIR }} s3://${{ env.AWS_S3_NAME }}${{ env.DEST_DIR_B }} --endpoint-url ${{ env.AWS_S3_ENDPOINT }} --recursive --acl public-read --follow-symlinks\n  "

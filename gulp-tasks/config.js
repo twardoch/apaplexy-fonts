@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-'use strict';
+"use strict";
 
 module.exports = {
-  cssSrc: 'css',
-  testSrc: 'test',
-  deployPreviewPath: 'public',
-  deployPreviewAssets: 'public/assets',
+	cssSrc: "css",
+	testSrc: "test",
+	deployPreviewPath: "public",
+	deployPreviewAssets: "public/assets",
 };

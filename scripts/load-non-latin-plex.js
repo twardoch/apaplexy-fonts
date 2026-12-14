@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import loadNonLatinPlex from '@carbon/ibmdotcom-utilities/es/utilities/loadNonLatinPlex/loadNonLatinPlex';
-import LocaleAPI from '@carbon/ibmdotcom-services/es/services/Locale/Locale';
+import loadNonLatinPlex from "@carbon/ibmdotcom-utilities/es/utilities/loadNonLatinPlex/loadNonLatinPlex";
+import LocaleAPI from "@carbon/ibmdotcom-services/es/services/Locale/Locale";
 
 /**
  * Initializes the call to fetch the current locale then loads the utility
@@ -14,12 +14,12 @@ import LocaleAPI from '@carbon/ibmdotcom-services/es/services/Locale/Locale';
  * @private
  */
 function _init() {
-  LocaleAPI.getLang().then(lang => {
-    loadNonLatinPlex(lang.lc);
-  });
+	LocaleAPI.getLang().then((lang) => {
+		loadNonLatinPlex(lang.lc);
+	});
 }
 
 // Runs the init function
-document.addEventListener('DOMContentLoaded', () => {
-  _init();
+document.addEventListener("DOMContentLoaded", () => {
+	_init();
 });
